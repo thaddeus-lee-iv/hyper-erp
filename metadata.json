@@ -1,0 +1,5 @@
+{
+  "name": "HyperERP",
+  "description": "An ERP style page focusing on Employee details with a hierarchical custom fields explorer.",
+  "requestFramePermissions": []
+}

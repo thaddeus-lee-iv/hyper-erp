@@ -1,0 +1,118 @@
+.analytics-container {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.readiness-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.metric-card {
+    background: var(--color-surface-container-lowest);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-outline-variant) 30%, transparent);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.12);
+}
+
+.gauge-orbit {
+    position: relative;
+    width: 200px;
+    height: 100px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.gauge-bar {
+    width: 200px;
+    height: 200px;
+    border: 16px solid var(--color-surface-container-highest);
+    border-radius: 50%;
+    border-top-color: var(--color-primary);
+    transform: rotate(45deg);
+    transition: transform 1.5s cubic-bezier(0.17, 0.67, 0.43, 1.49);
+}
+
+.scenario-builder {
+    background: var(--color-surface-container-lowest);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-outline-variant) 30%, transparent);
+}
+
+@media (min-width: 640px) {
+    .metric-card {
+        padding: 2rem;
+    }
+    .scenario-builder {
+        padding: 2.25rem;
+    }
+}
+
+.event-token {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--color-surface);
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--color-outline-variant);
+    cursor: grab;
+}
+
+.event-token:active {
+    cursor: grabbing;
+}
+
+.readiness-matrix-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+}
+
+.matrix-cell {
+    padding: 1.5rem;
+    background: var(--color-surface-container-low);
+    transition: background 0.3s ease;
+}
+
+.matrix-cell:first-child { border-radius: 6px 0 0 6px; }
+.matrix-cell:last-child { border-radius: 0 6px 6px 0; }
+
+.heat-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.heat-elite { background: var(--color-primary); }
+.heat-ready { background: var(--color-secondary); }
+.heat-gap { background: var(--color-error); }
+
+.coverage-tier-scroll {
+    max-height: 18rem;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.coverage-summary-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

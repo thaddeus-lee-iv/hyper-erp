@@ -1,0 +1,727 @@
+/* Personnel Career & Readiness Dossier: Screen & PDF/Print Styles
+   Aligned with DESIGN.md palette:
+   - Primary Maritime Navy: #00488d / #005fb8
+   - Secondary Steel Blue:  #005a8d / #cbe6ff
+   - Neutral Slate:         #ffffff / #f7f9fe / #f1f4f8 / #181c1f / #424752 / #525866
+   - Copper Alert:          #7b3200 / #ffdbc8
+   - Semantic Error:        #b3261e / #f9dedc
+*/
+
+.career-report-sheet {
+    font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    color: #181c1f;
+    background-color: #ffffff;
+    border: 1px solid #dce1e8;
+    border-radius: 6px;
+    padding: 2rem;
+    max-width: 860px;
+    line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+    .career-report-sheet {
+        padding: 1.15rem;
+        border-radius: 6px;
+    }
+}
+
+/* Fixed desktop sheet dimensions during html2pdf canvas capture so mobile viewports still export a crisp Letter PDF */
+.career-report-export-mode {
+    width: 800px !important;
+    max-width: 800px !important;
+    padding: 24px !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+/* 1. Executive Masthead */
+.report-masthead {
+    background-color: #00488d;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.report-masthead-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.report-doc-kicker {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #cbe6ff;
+}
+
+.report-doc-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-masthead-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.report-employee-name {
+    font-family: var(--font-display, 'Manrope', sans-serif);
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.2;
+}
+
+.report-employee-role {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #cbe6ff;
+    margin: 0;
+}
+
+.report-dept-name {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.report-status-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.report-status-active {
+    display: inline-block;
+    background-color: #cbe6ff;
+    color: #001e30;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.25rem 0.65rem;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.report-status-leave {
+    display: inline-block;
+    background-color: #ffdbc8;
+    color: #7b3200;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.25rem 0.65rem;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.report-privacy-pill {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 3px;
+}
+
+.report-metadata-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    background-color: rgba(0, 30, 48, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+}
+
+@media (max-width: 640px) {
+    .report-metadata-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.career-report-export-mode .report-metadata-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.report-meta-cell {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.report-meta-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #cbe6ff;
+    margin-bottom: 0.15rem;
+}
+
+.report-meta-value {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Error Banner */
+.report-error-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background-color: #f9dedc;
+    color: #b3261e;
+    border: 1px solid #b3261e;
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+/* 2. KPI Strip */
+.report-section {
+    margin-bottom: 1.75rem;
+}
+
+.report-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+@media (max-width: 720px) {
+    .report-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.career-report-export-mode .report-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.report-kpi-card {
+    background-color: #f7f9fe;
+    border: 1px solid #dce1e8;
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.report-kpi-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #424752;
+}
+
+.report-kpi-value {
+    font-family: var(--font-display, 'Manrope', sans-serif);
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #00488d;
+    margin: 0.2rem 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-kpi-sub {
+    font-size: 0.72rem;
+    color: #424752;
+    font-weight: 500;
+}
+
+/* Section Headers */
+.report-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 2px solid #00488d;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+.report-section-title {
+    font-family: var(--font-display, 'Manrope', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #181c1f;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.report-section-desc {
+    font-size: 0.76rem;
+    color: #424752;
+    margin: 0.15rem 0 0 0;
+}
+
+.report-section-count {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #00488d;
+    background-color: #cbe6ff;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 3. Top HDC Event Affinities */
+.report-affinity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.report-affinity-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background-color: #f7f9fe;
+    border: 1px solid #dce1e8;
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.report-affinity-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.report-affinity-title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.2rem;
+}
+
+.report-affinity-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #181c1f;
+}
+
+.report-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.report-badge-primary {
+    background-color: #00488d;
+    color: #ffffff;
+}
+
+.report-badge-secondary {
+    background-color: #cbe6ff;
+    color: #001e30;
+}
+
+.report-badge-neutral {
+    background-color: #e5e8ed;
+    color: #181c1f;
+}
+
+.report-affinity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.74rem;
+    color: #424752;
+    font-weight: 500;
+}
+
+.report-affinity-rationale {
+    font-size: 0.74rem;
+    color: #181c1f;
+    margin: 0.25rem 0 0 0;
+}
+
+.report-affinity-score {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    shrink: 0;
+}
+
+.report-score-num {
+    font-family: var(--font-display, 'Manrope', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #00488d;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-score-caption {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #424752;
+}
+
+/* 4. Dispatch Table */
+.report-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #dce1e8;
+    border-radius: 4px;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+}
+
+.report-table thead {
+    background-color: #f1f4f8;
+    border-bottom: 1px solid #dce1e8;
+}
+
+.report-table th {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #181c1f;
+}
+
+.report-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #ebeff5;
+    color: #181c1f;
+    vertical-align: top;
+}
+
+.report-table tbody tr:nth-child(even) {
+    background-color: #f7f9fe;
+}
+
+.report-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.report-dispatch-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.report-cell-primary {
+    font-weight: 700;
+    color: #181c1f;
+}
+
+.report-cell-sub {
+    font-size: 0.7rem;
+    color: #424752;
+    margin-top: 0.1rem;
+}
+
+.report-tabular {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.report-priority-critical {
+    display: inline-block;
+    background-color: #f9dedc;
+    color: #b3261e;
+    font-weight: 700;
+    font-size: 0.68rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 3px;
+}
+
+.report-priority-high {
+    display: inline-block;
+    background-color: #ffdbc8;
+    color: #7b3200;
+    font-weight: 700;
+    font-size: 0.68rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 3px;
+}
+
+.report-priority-normal {
+    display: inline-block;
+    background-color: #e5e8ed;
+    color: #181c1f;
+    font-weight: 600;
+    font-size: 0.68rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 3px;
+}
+
+.report-status-tag-completed {
+    display: inline-block;
+    background-color: #cbe6ff;
+    color: #001e30;
+    font-weight: 700;
+    font-size: 0.68rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 3px;
+}
+
+.report-status-tag-active {
+    display: inline-block;
+    background-color: #00488d;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.68rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 3px;
+}
+
+.report-status-tag-scheduled {
+    display: inline-block;
+    background-color: #f1f4f8;
+    color: #424752;
+    border: 1px solid #dce1e8;
+    font-weight: 700;
+    font-size: 0.68rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 3px;
+}
+
+/* 5. Structured Qualifications & Custom Fields */
+.report-folders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.report-folder-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.report-folder-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f1f4f8;
+    border: 1px solid #dce1e8;
+    border-radius: 4px;
+    padding: 0.45rem 0.85rem;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+.report-folder-title {
+    font-family: var(--font-display, 'Manrope', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #00488d;
+    margin: 0;
+}
+
+.report-folder-meta {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #424752;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+@media (max-width: 680px) {
+    .report-cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.career-report-export-mode .report-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.report-card {
+    background-color: #ffffff;
+    border: 1px solid #dce1e8;
+    border-radius: 4px;
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.report-card-header {
+    background-color: #f7f9fe;
+    border-bottom: 1px solid #dce1e8;
+    padding: 0.45rem 0.85rem;
+}
+
+.report-card-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #181c1f;
+    margin: 0;
+}
+
+.report-kv-list {
+    margin: 0;
+    padding: 0.25rem 0.85rem;
+}
+
+.report-kv-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.38rem 0;
+    border-bottom: 1px solid #f1f4f8;
+    font-size: 0.76rem;
+}
+
+.report-kv-row:last-child {
+    border-bottom: none;
+}
+
+.report-kv-row-stacked {
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.report-kv-key {
+    color: #424752;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.report-kv-val {
+    color: #181c1f;
+    font-weight: 700;
+    margin: 0;
+    text-align: right;
+    word-break: break-word;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-kv-row-stacked .report-kv-val {
+    text-align: left;
+    font-weight: 500;
+    color: #181c1f;
+    line-height: 1.45;
+}
+
+.report-empty-box {
+    background-color: #f7f9fe;
+    border: 1px solid #dce1e8;
+    border-radius: 4px;
+    padding: 1.25rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #424752;
+}
+
+/* 6. Footer */
+.report-footer {
+    margin-top: 2rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #dce1e8;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    color: #424752;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* Native Browser Print Support */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    [data-demo="career-report-modal"],
+    [data-demo="career-report-modal"] * {
+        visibility: visible;
+    }
+
+    [data-demo="career-report-modal"] {
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    .career-report-sheet {
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+    }
+
+    .report-masthead,
+    .report-kpi-card,
+    .report-affinity-row,
+    .report-folder-bar,
+    .report-card-header,
+    .report-table thead,
+    .report-table tbody tr:nth-child(even),
+    .report-badge,
+    .report-status-active,
+    .report-status-leave,
+    .report-priority-critical,
+    .report-priority-high,
+    .report-priority-normal,
+    .report-status-tag-completed,
+    .report-status-tag-active,
+    .report-status-tag-scheduled {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
